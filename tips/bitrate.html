@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El bitrate es un tope: lo que medí en dos teléfonos · .nks</title>
+  <meta name="description" content="Qué es el bitrate en LyXel y scrcpy, por qué el número es un tope, cuánto ponerle por cable y por Wi-Fi, h264 contra h265 y el codificador avanzado, con medidas en un Pixel 7 y un Redmi Note 10.">
+  <meta property="og:title" content="El bitrate es un tope: lo que medí en dos teléfonos">
+  <meta property="og:image" content="https://sudonks.github.io/img/tips/portada_bitrate.jpg">
+  <meta property="og:type" content="article">
+  <meta name="theme-color" content="#0b0a0b">
+  <link rel="icon" href="../img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <nav class="navbar barra sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+        <img src="../img/avatar.png" alt="">
+        <span>.nks</span>
+      </a>
+      <a class="nav-link" href="../index.html#tips"><i class="bi bi-arrow-left"></i> Tips</a>
+    </div>
+  </nav>
+
+  <main class="container articulo py-5">
+    <span class="fecha">3 de noviembre de 2026 · Tip</span>
+    <h1 class="display-6 mt-2 mb-3">El bitrate es un tope: lo que medí en un Pixel 7 y un Redmi Note 10</h1>
+    <p class="resumen">Le puse 24 megas de bitrate a un Redmi… y solo mandó 5. Subirle el bitrate no siempre mejora la imagen; esto es lo que sí pasa.</p>
+
+    <div class="video ratio ratio-16x9 my-4">
+      <iframe src="https://www.youtube-nocookie.com/embed/BDNzdGlexzE" title="Tip: el bitrate en LyXel" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+
+    <h2>Qué es el bitrate</h2>
+    <p>LyXel graba la pantalla de tu teléfono como un video y lo manda a tu PC. El bitrate es cuánta información por segundo lleva ese video. Con poco no alcanza para los detalles y la imagen se mancha, sobre todo al mover la cámara. Con demasiado, el cable o el Wi-Fi tienen que cargar más datos y, si no dan abasto, llega tarde: delay.</p>
+    <p>Se cambia en <em>Video y Audio → Bitrate (Mb)</em>. Si dejas la barra hasta la izquierda (<em>Predeterminado</em>), scrcpy usa 8.</p>
+    <figure class="my-4"><img src="../img/tips/video_bitrate.jpg" alt="Sección Video y Audio de LyXel" loading="lazy"><figcaption>Bitrate y codificador de video en LyXel</figcaption></figure>
+
+    <h2>El número es un tope</h2>
+    <p>El teléfono decide cuánto manda. Lo medí en la isla social de Free Fire, que tiene flores, palmeras y mucha gente, con el limitador en 1920 y el mismo giro de cámara en cada prueba:</p>
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead><tr><th>Tope en LyXel</th><th>Pixel 7 (gama alta, cable)</th><th>Redmi Note 10 (gama media, Wi-Fi)</th></tr></thead>
+        <tbody>
+          <tr><td>1 Mb</td><td>3.5 Mb/s</td><td>2.6 Mb/s</td></tr>
+          <tr><td>4 Mb</td><td>2.7 Mb/s</td><td>2.8 Mb/s</td></tr>
+          <tr><td>8 Mb</td><td>5.4 Mb/s</td><td>3.9 Mb/s</td></tr>
+          <tr><td>24 Mb</td><td>14 a 16 Mb/s</td><td>unos 5 Mb/s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>El Redmi nunca pasó de unos 5 Mb/s aunque le pusiera 24, y el Pixel con un tope de 1 mandó 3.5. La prueba de 4 Mb del Pixel tuvo menos movimiento de cámara, por eso salió más baja.</p>
+
+    <h2>¿Se ve diferente?</h2>
+    <p>En el Redmi, con 1 mega sí se ve borroso, sobre todo al girar la cámara; con 4 mejora pero todavía se mancha en movimiento; y con 8 contra 24 es prácticamente igual.</p>
+    <div class="comparar my-4">
+      <figure><img src="../img/tips/red1_a.jpg" alt="Redmi con 1 Mb" loading="lazy"><figcaption>Redmi Note 10 · 1 Mb</figcaption></figure>
+      <figure><img src="../img/tips/red1_b.jpg" alt="Redmi con 24 Mb" loading="lazy"><figcaption>Redmi Note 10 · 24 Mb</figcaption></figure>
+      <figure><img src="../img/tips/red8_a.jpg" alt="Redmi con 8 Mb" loading="lazy"><figcaption>Redmi Note 10 · 8 Mb</figcaption></figure>
+      <figure><img src="../img/tips/red8_b.jpg" alt="Redmi con 24 Mb" loading="lazy"><figcaption>Redmi Note 10 · 24 Mb</figcaption></figure>
+    </div>
+    <p>En el Pixel la diferencia es todavía menor: hasta con 1 mega apenas se nota un poco en los letreros.</p>
+    <div class="comparar my-4">
+      <figure><img src="../img/tips/pix1_a.jpg" alt="Pixel 7 con 1 Mb" loading="lazy"><figcaption>Pixel 7 · 1 Mb</figcaption></figure>
+      <figure><img src="../img/tips/pix1_b.jpg" alt="Pixel 7 con 24 Mb" loading="lazy"><figcaption>Pixel 7 · 24 Mb</figcaption></figure>
+    </div>
+    <p class="nota">En corto: en un teléfono de gama alta el bitrate casi no cambia la imagen. En gama media, si lo pones muy bajo, sí lo vas a notar.</p>
+
+    <h2>¿Cuánto le pongo?</h2>
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead><tr><th>Caso</th><th>Bitrate</th></tr></thead>
+        <tbody>
+          <tr><td>Para casi todos</td><td>8</td></tr>
+          <tr><td>Por cable, con un teléfono potente</td><td>12 a 16</td></tr>
+          <tr><td>Por Wi-Fi</td><td>8 a 12</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Más alto no es mejor: arriba de 8 casi no cambia la imagen, y por Wi-Fi solo te arriesgas a tener delay. Si se traba, bájale antes de culpar al teléfono.</p>
+
+    <h2>h264 contra h265</h2>
+    <p><strong>h264</strong> funciona en todos los teléfonos y es el de menor latencia. <strong>h265</strong> da la misma imagen con menos datos: en el Pixel mandó 3 Mb/s en lugar de casi 5. Ayuda mucho por Wi-Fi, si tu teléfono lo maneja bien.</p>
+
+    <h2>El codificador avanzado</h2>
+    <p>Está en <em>Video y Audio</em>, más abajo. Le das <strong>Detectar</strong> y salen todos los codificadores de tu teléfono. Fíjate en la etiqueta: <strong>[hw]</strong> es hardware, el chip de video del teléfono; <strong>[sw]</strong> es software, lo hace el procesador.</p>
+    <figure class="my-4"><img src="../img/tips/video_avanzado.jpg" alt="Codificador avanzado en LyXel" loading="lazy"><figcaption>Codificador avanzado con su etiqueta [hw]</figcaption></figure>
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead><tr><th>Teléfono</th><th>Codificador</th><th>FPS</th></tr></thead>
+        <tbody>
+          <tr><td>Pixel 7</td><td>c2.exynos.h264.encoder [hw]</td><td>60</td></tr>
+          <tr><td>Pixel 7</td><td>c2.android.avc.encoder [sw]</td><td>40</td></tr>
+          <tr><td>Pixel 7</td><td>c2.android.hevc.encoder [sw]</td><td>9</td></tr>
+          <tr><td>Redmi Note 10</td><td>OMX.qcom.video.encoder.avc [hw]</td><td>55</td></tr>
+          <tr><td>Redmi Note 10</td><td>c2.android.avc.encoder [sw]</td><td>14 y se cortó</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Usa siempre uno que diga <strong>hw</strong>. Los que empiezan con <code>c2.android</code> u <code>OMX.google</code> son de software. Si no sabes cuál elegir, déjalo desactivado: LyXel usa el codec normal, que casi siempre ya es por hardware. El avanzado sirve cuando la pantalla sale negra o el codec normal falla.</p>
+
+    <h2>Mídelo tú</h2>
+    <p>En <em>Opciones Extras</em> activa <strong>Mostrar FPS</strong> y <strong>Guardar benchmarks</strong>, juega un rato con cada valor y compáralos en el <strong>Historial de benchmarks</strong>.</p>
+    <figure class="my-4"><img src="../img/tips/extras_bench.jpg" alt="Diagnóstico en Opciones Extras" loading="lazy"><figcaption>Guardar benchmarks e historial</figcaption></figure>
+
+    <h2>Resumen</h2>
+    <p>El bitrate es un tope. 8 está bien; por cable puedes subirlo un poco y por Wi-Fi no te pases de 12. h265 si tu teléfono lo aguanta. Y en el codificador avanzado, solo los que dicen hw. Cuál de los de hardware da menos delay lo medimos en el siguiente tip.</p>
+    <p>Si te queda alguna duda, pásate al <a href="https://discord.gg/CU5quVNyun" target="_blank" rel="noopener">Discord</a>, al canal de soporte.</p>
+
+    <div class="d-flex flex-wrap gap-3 mt-5">
+      <a class="enlace" href="resolucion.html"><i class="bi bi-arrow-left-circle"></i><span>Tip anterior<small>La resolución</small></span></a>
+      <a class="enlace" href="https://sudonks.github.io/Lyxel/" target="_blank" rel="noopener"><i class="bi bi-phone"></i><span>LyXel<small>Página oficial</small></span></a>
+    </div>
+  </main>
+
+  <footer class="pie py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <a href="../index.html">.nks · LyXel</a>
+      <span>LyXel usa <a href="https://github.com/Genymobile/scrcpy" target="_blank" rel="noopener">scrcpy</a> de Genymobile como base.</span>
+    </div>
+  </footer>
+</body>
+</html>

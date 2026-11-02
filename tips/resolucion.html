@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Por qué se ve borroso: la resolución en LyXel · .nks</title>
+  <meta name="description" content="Qué número poner en el limitador de resolución de LyXel y scrcpy, el error de poner 1080, cómo quitar los bordes negros y los problemas más comunes.">
+  <meta property="og:title" content="Por qué se ve borroso: la resolución en LyXel">
+  <meta property="og:image" content="https://sudonks.github.io/img/tips/portada_resolucion.jpg">
+  <meta property="og:type" content="article">
+  <meta name="theme-color" content="#0b0a0b">
+  <link rel="icon" href="../img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <nav class="navbar barra sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+        <img src="../img/avatar.png" alt="">
+        <span>.nks</span>
+      </a>
+      <a class="nav-link" href="../index.html#tips"><i class="bi bi-arrow-left"></i> Tips</a>
+    </div>
+  </nav>
+
+  <main class="container articulo py-5">
+    <span class="fecha">2 de noviembre de 2026 · Tip</span>
+    <h1 class="display-6 mt-2 mb-3">Por qué se ve borroso: el limitador de resolución y el error de poner 1080</h1>
+    <p class="resumen">Si tu juego en la PC se ve borroso o con bordes negros, casi nunca es tu teléfono: es la resolución que le estás mandando.</p>
+
+    <div class="video ratio ratio-16x9 my-4">
+      <iframe src="https://www.youtube-nocookie.com/embed/ZEd7Q_pT1mw" title="Tip: la resolución en LyXel" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+
+    <h2>Qué hace el limitador</h2>
+    <p>LyXel graba la pantalla de tu teléfono como un video y lo manda a tu PC. Ese video tiene una resolución, y el <strong>limitador de resolución</strong> (en <em>Video y Audio</em>) decide qué tan grande se manda. <strong>0 es sin límite</strong>: se manda la resolución completa de tu teléfono.</p>
+    <p>El número que pones es el <strong>lado largo</strong> de la imagen. Con un número bajo, la imagen sale chica y tu monitor la estira: por eso se ve borrosa.</p>
+    <div class="comparar my-4">
+      <figure><img src="../img/tips/mon_res640.jpg" alt="Limitador en 640, estirado a pantalla completa" loading="lazy"><figcaption>Limitador 640, estirado a un monitor 1080p</figcaption></figure>
+      <figure><img src="../img/tips/mon_res640_nativo.jpg" alt="Sin límite" loading="lazy"><figcaption>Sin límite</figcaption></figure>
+    </div>
+
+    <h2>El error más común: poner 1080</h2>
+    <p>Mucha gente pone 1080 pensando en 1080p. Pero como el número es el lado largo, en mi Pixel 7 (pantalla de 2400 × 1080) la imagen queda en <strong>1080 × 486</strong>. Cuando el monitor la estira a pantalla completa, las letras y los bordes se ven borrosos.</p>
+    <div class="comparar my-4">
+      <figure><img src="../img/tips/mon_res1080.jpg" alt="Limitador en 1080" loading="lazy"><figcaption>Limitador 1080: la imagen sale de 1080 × 486</figcaption></figure>
+      <figure><img src="../img/tips/mon_res_nativo.jpg" alt="Sin límite" loading="lazy"><figcaption>Sin límite</figcaption></figure>
+    </div>
+
+    <h2>¿Qué número pongo?</h2>
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead><tr><th>Tu caso</th><th>Limitador</th></tr></thead>
+        <tbody>
+          <tr><td>Monitor 1080p</td><td>1920</td></tr>
+          <tr><td>Monitor 2K</td><td>2560</td></tr>
+          <tr><td>Teléfono de gama media o que se calienta</td><td>1600 o 1280</td></tr>
+          <tr><td>Gama baja y quieres menos delay</td><td>1024 o menos (se ve más borroso)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Después de cambiarlo, dale <strong>Guardar</strong> y vuelve a iniciar scrcpy para que tome el cambio.</p>
+    <p class="nota">Lo que medí: en mi Pixel 7, que es de gama alta, los FPS no cambiaron con ninguna resolución; lo que cambió fue la nitidez. En un teléfono más modesto, bajarla sí le quita trabajo, y también puede ayudar con el delay.</p>
+
+    <h2>Los bordes negros</h2>
+    <p>Salen porque tu teléfono es más alargado que tu monitor. En <em>Pantalla</em>, primero detecta la resolución nativa y luego elige una opción:</p>
+    <ul>
+      <li><strong>Opción 1, Recorte:</strong> la más segura. No toca tu teléfono; solo corta un poco de los lados para que la imagen llene la pantalla.</li>
+      <li><strong>Opción 2, resolución por ADB:</strong> ajusta tu teléfono a tu monitor. En algunos teléfonos puede dar retraso.</li>
+      <li><strong>Opción 3, personalizada:</strong> escribes la medida, pero los toques pueden no caer donde ves.</li>
+    </ul>
+    <p class="nota">Las opciones 2 y 3 son avanzadas porque cambian la resolución de tu teléfono: úsalas bajo tu propia responsabilidad. Si algo sale mal y no confirmas en 15 segundos, LyXel intenta regresar a la resolución original.</p>
+    <figure class="my-4"><img src="../img/tips/pantalla_recorte.jpg" alt="Sección Pantalla de LyXel con el Recorte" loading="lazy"><figcaption>La sección Pantalla de LyXel</figcaption></figure>
+
+    <h2>Problemas comunes</h2>
+    <ul>
+      <li><strong>Se ve estirado o deformado:</strong> revisa en Pantalla que no tengas aplicada la resolución por ADB o la personalizada. Con Resetear o Revertir regresas a la original.</li>
+      <li><strong>Los toques no caen donde ves:</strong> casi siempre es la resolución personalizada; regrésala a la original.</li>
+      <li><strong>Pantalla negra:</strong> eso ya no es la resolución, es el codificador. Lo explico en el <a href="bitrate.html">tip del bitrate</a>.</li>
+      <li><strong>El tamaño de ventana</strong> solo cambia la ventana en tu PC, no la resolución.</li>
+    </ul>
+
+    <h2>Resumen</h2>
+    <p>El limitador va igual al lado largo de tu monitor. Para los bordes, el Recorte primero. Y nada de poner 1080.</p>
+    <p>Si te queda alguna duda, pásate al <a href="https://discord.gg/CU5quVNyun" target="_blank" rel="noopener">Discord</a>, al canal de soporte.</p>
+
+    <div class="d-flex flex-wrap gap-3 mt-5">
+      <a class="enlace" href="bitrate.html"><i class="bi bi-arrow-right-circle"></i><span>Siguiente tip<small>El bitrate es un tope</small></span></a>
+      <a class="enlace" href="https://sudonks.github.io/Lyxel/" target="_blank" rel="noopener"><i class="bi bi-phone"></i><span>LyXel<small>Página oficial</small></span></a>
+    </div>
+  </main>
+
+  <footer class="pie py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <a href="../index.html">.nks · LyXel</a>
+      <span>LyXel usa <a href="https://github.com/Genymobile/scrcpy" target="_blank" rel="noopener">scrcpy</a> de Genymobile como base.</span>
+    </div>
+  </footer>
+</body>
+</html>
