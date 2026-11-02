@@ -124,6 +124,7 @@ body {
   transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
+.enlace .logo-app { width: 1.9rem; height: 1.9rem; flex: none; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5)); }
 .enlace i { font-size: 1.4rem; color: var(--rojo-claro); width: 1.6rem; text-align: center; }
 .enlace small { display: block; font-weight: 400; color: var(--texto-tenue); }
 .enlace .flecha { margin-left: auto; color: var(--texto-tenue); font-size: 1rem; }
@@ -236,6 +237,26 @@ body {
 
 .comparar { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 .comparar figure { margin: 0; }
+
+.con-flor { position: relative; }
+.con-flor > header, .con-flor > main, .con-flor > footer { position: relative; z-index: 1; }
+
+.fondo-flor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: min(1100px, 95vh);
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 35%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 35%);
+}
+
+.fondo-flor canvas { width: 100%; height: 100%; display: block; }
+
+.pie { background: transparent; }
 
 @media (max-width: 575px) {
   .perfil { margin-top: -70px; }
